@@ -4,7 +4,7 @@
 
 Une boutique en ligne en Symfony 7, avec des produits fabriqués en France.
 
-Au départ, c'était un projet que j'avais commencé en Symfony 5 en suivant une formation, et que j'avais laissé de côté après l'inscription. Je l'ai repris pour en faire une boutique qui fonctionne vraiment, du catalogue jusqu'au paiement.
+Au départ, c'était un projet que j'avais commencé en Symfony 5 , et que j'avais laissé de côté. Je l'ai repris pour en faire une boutique qui fonctionne vraiment, du catalogue jusqu'au paiement.
 
 
 
