@@ -1,0 +1,18 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block content %}
+    <p>Bonjour {{ order.customer.firstname }},</p>
+    <p>Merci pour votre commande <strong>{{ order.reference }}</strong>. Nous la préparons avec soin.</p>
+    <table width="100%" style="border-collapse:collapse;font-size:14px">
+        {% for item in order.items %}
+            <tr>
+                <td style="padding:8px 0;border-bottom:1px solid #e6dfd3">{{ item.productName }} × {{ item.quantity }}</td>
+                <td style="padding:8px 0;border-bottom:1px solid #e6dfd3;text-align:right">{{ item.total|price }}</td>
+            </tr>
+        {% endfor %}
+        <tr><td style="padding:8px 0">Livraison</td><td style="text-align:right">{{ order.shippingCost > 0 ? order.shippingCost|price : 'Offerte' }}</td></tr>
+        <tr><td style="padding:8px 0;font-weight:bold">Total</td><td style="text-align:right;font-weight:bold">{{ order.total|price }}</td></tr>
+    </table>
+    <p style="margin-top:24px"><strong>Livraison :</strong><br>{{ order.shippingAddress|nl2br }}</p>
+    <p><a href="{{ url('app_account_order', {reference: order.reference}) }}">Suivre ma commande</a></p>
+{% endblock %}

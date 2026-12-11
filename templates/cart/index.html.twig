@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon panier{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">Mon panier</h1>
+
+{% if items is empty %}
+    <div class="surface p-5 text-center">
+        <i class="bi bi-bag fs-1 text-muted"></i>
+        <p class="mt-3 mb-3">Votre panier est vide.</p>
+        <a href="{{ path('app_catalog') }}" class="btn btn-primary">Découvrir nos produits</a>
+    </div>
+{% else %}
+    {% set token = csrf_token('cart') %}
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="surface">
+                {% for item in items %}
+                    <div class="d-flex gap-3 align-items-center p-3 {{ not loop.last ? 'border-bottom' }}" data-test="cart-item">
+                        <a href="{{ path('app_product', {slug: item.product.slug}) }}" style="width:96px;flex-shrink:0" class="rounded-3 overflow-hidden">
+                            {{ include('_partials/product_visual.html.twig', {product: item.product, size: 'thumb'}) }}
+                        </a>
+                        <div class="flex-grow-1">
+                            <a href="{{ path('app_product', {slug: item.product.slug}) }}" class="fw-semibold text-decoration-none text-body">{{ item.product.name }}</a>
+                            <div class="small text-muted">{{ item.product.price|price }} l'unité</div>
+                        </div>
+                        <form method="post" action="{{ path('app_cart_update', {id: item.product.id}) }}" class="d-flex align-items-center gap-1">
+                            <input type="hidden" name="_token" value="{{ token }}">
+                            <label class="visually-hidden" for="qty-{{ item.product.id }}">Quantité</label>
+                            <input type="number" id="qty-{{ item.product.id }}" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}" class="form-control form-control-sm quantity-input" onchange="this.form.submit()">
+                            <noscript><button class="btn btn-sm btn-link">OK</button></noscript>
+                        </form>
+                        <div class="price text-end" style="width:6rem">{{ item.total|price }}</div>
+                        <form method="post" action="{{ path('app_cart_remove', {id: item.product.id}) }}">
+                            <input type="hidden" name="_token" value="{{ token }}">
+                            <button class="btn btn-link text-muted p-1" aria-label="Retirer {{ item.product.name }}"><i class="bi bi-trash3"></i></button>
+                        </form>
+                    </div>
+                {% endfor %}
+            </div>
+            <form method="post" action="{{ path('app_cart_clear') }}" class="mt-3">
+                <input type="hidden" name="_token" value="{{ token }}">
+                <button class="btn btn-link text-muted px-0">Vider le panier</button>
+            </form>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="surface p-4">
+                <h2 class="h5 mb-3">Récapitulatif</h2>
+                <dl class="row mb-0">
+                    <dt class="col-7 fw-normal">Sous-total</dt><dd class="col-5 text-end price">{{ subtotal|price }}</dd>
+                    <dt class="col-7 fw-normal">Livraison</dt><dd class="col-5 text-end">{{ shippingCost > 0 ? shippingCost|price : 'Offerte' }}</dd>
+                    <dt class="col-7 fs-5">Total</dt><dd class="col-5 text-end fs-5 price" data-test="cart-total">{{ (subtotal + shippingCost)|price }}</dd>
+                </dl>
+                {% if remainingForFreeShipping > 0 %}
+                    <p class="small text-muted mt-3 mb-1">Plus que <strong>{{ remainingForFreeShipping|price }}</strong> pour la livraison offerte.</p>
+                    <div class="free-shipping-bar mb-2"><div style="width: {{ (subtotal / 5000 * 100)|round }}%"></div></div>
+                {% endif %}
+                <a href="{{ path('app_checkout') }}" class="btn btn-primary w-100 mt-3">Passer commande</a>
+                {% if not app.user %}
+                    <p class="small text-muted text-center mt-2 mb-0">Vous devrez vous connecter ou créer un compte.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block content %}
+    <p>Bonjour {{ user.firstname }},</p>
+    <p>Bienvenue ! Votre compte est créé, vous pouvez dès maintenant commander et suivre vos commandes depuis votre espace client.</p>
+    <p><a href="{{ url('app_catalog') }}" style="display:inline-block;background:#1b2740;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none">Découvrir la boutique</a></p>
+{% endblock %}

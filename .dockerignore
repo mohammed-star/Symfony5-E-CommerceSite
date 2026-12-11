@@ -1,0 +1,13 @@
+.git
+.github
+.idea
+var
+vendor
+public/bundles
+public/uploads/products/*
+.env.local
+.env.*.local
+tests
+.phpunit.cache
+*.md
+docs

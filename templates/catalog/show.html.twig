@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+{% block meta_description %}{{ product.subtitle }}{% endblock %}
+
+{% block body %}
+<nav aria-label="Fil d'Ariane" class="mb-4">
+    <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('app_catalog', {categorie: product.category.slug}) }}">{{ product.category.name }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+    </ol>
+</nav>
+
+<div class="row g-5 mb-5">
+    <div class="col-lg-6">
+        {{ include('_partials/product_visual.html.twig', {product: product, size: 'large'}) }}
+    </div>
+    <div class="col-lg-6">
+        <span class="badge badge-soft mb-3">{{ product.category.name }}</span>
+        <h1 class="mb-2">{{ product.name }}</h1>
+        <p class="lead text-muted">{{ product.subtitle }}</p>
+        <p class="fs-3 price mb-4">{{ product.price|price }}</p>
+
+        {% if product.inStock %}
+            <form method="post" action="{{ path('app_cart_add', {id: product.id}) }}" class="d-flex gap-2 align-items-center mb-2">
+                <input type="hidden" name="_token" value="{{ csrf_token('cart') }}">
+                <label for="quantity" class="visually-hidden">Quantité</label>
+                <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control quantity-input">
+                <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-bag-plus me-2"></i>Ajouter au panier</button>
+            </form>
+            <p class="small {{ product.stock <= 5 ? 'stock-low' : 'text-success' }}">
+                <i class="bi bi-check-circle-fill"></i>
+                {{ product.stock <= 5 ? 'Plus que ' ~ product.stock ~ ' en stock' : 'En stock, expédié sous 48 h' }}
+            </p>
+        {% else %}
+            <button class="btn btn-secondary btn-lg" disabled>Épuisé</button>
+            <p class="small text-muted mt-2">Ce produit revient bientôt.</p>
+        {% endif %}
+
+        <hr class="my-4">
+        <div class="text-body">{{ product.description|nl2br }}</div>
+        <ul class="list-unstyled small text-muted mt-4 mb-0">
+            <li class="mb-1"><i class="bi bi-truck me-2"></i>Livraison offerte dès 50&nbsp;€</li>
+            <li><i class="bi bi-arrow-repeat me-2"></i>Retours gratuits sous 30 jours</li>
+        </ul>
+    </div>
+</div>
+
+{% if related is not empty %}
+    <section>
+        <h2 class="h4 mb-3">Dans la même catégorie</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            {% for product in related %}
+                <div class="col">{{ include('_partials/product_card.html.twig') }}</div>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

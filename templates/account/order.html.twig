@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande {{ order.reference }}{% endblock %}
+
+{% block body %}
+<a href="{{ path('app_account') }}" class="small"><i class="bi bi-arrow-left"></i> Mes commandes</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 mb-4">
+    <h1 class="mb-0">Commande {{ order.reference }}</h1>
+    {{ include('_partials/order_status.html.twig', {status: order.status}) }}
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="surface p-4">
+            <table class="table mb-0">
+                <thead><tr><th>Produit</th><th class="text-center">Qté</th><th class="text-end">Prix</th><th class="text-end">Total</th></tr></thead>
+                <tbody>
+                {% for item in order.items %}
+                    <tr>
+                        <td>
+                            {% if item.product %}<a href="{{ path('app_product', {slug: item.product.slug}) }}">{{ item.productName }}</a>{% else %}{{ item.productName }}{% endif %}
+                        </td>
+                        <td class="text-center">{{ item.quantity }}</td>
+                        <td class="text-end">{{ item.unitPrice|price }}</td>
+                        <td class="text-end price">{{ item.total|price }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr><td colspan="3" class="text-end">Livraison</td><td class="text-end">{{ order.shippingCost > 0 ? order.shippingCost|price : 'Offerte' }}</td></tr>
+                    <tr><th colspan="3" class="text-end">Total</th><th class="text-end price">{{ order.total|price }}</th></tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="surface p-4 mb-3">
+            <h2 class="h6 text-uppercase text-muted">Livraison</h2>
+            <p class="mb-0">{{ order.shippingAddress|nl2br }}</p>
+        </div>
+        <div class="surface p-4">
+            <h2 class="h6 text-uppercase text-muted">Historique</h2>
+            <p class="small mb-1">Passée le {{ order.createdAt|date('d/m/Y à H:i') }}</p>
+            {% if order.paidAt %}<p class="small mb-0">Payée le {{ order.paidAt|date('d/m/Y à H:i') }}</p>{% endif %}
+            {% if order.status.value == 'pending' %}
+                <a href="{{ path('app_checkout_pay', {reference: order.reference}) }}" class="btn btn-primary w-100 mt-3">Payer maintenant</a>
+                <form method="post" action="{{ path('app_checkout_abandon', {reference: order.reference}) }}" class="mt-2">
+                    <input type="hidden" name="_token" value="{{ csrf_token('abandon-' ~ order.reference) }}">
+                    <button class="btn btn-link text-muted w-100">Annuler la commande</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

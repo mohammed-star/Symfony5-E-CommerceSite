@@ -1,0 +1,17 @@
+<article class="product-card" data-test="product-card">
+    <a href="{{ path('app_product', {slug: product.slug}) }}">
+        {{ include('_partials/product_visual.html.twig', {product: product}) }}
+        <div class="p-3">
+            <h3 class="card-title mb-1">{{ product.name }}</h3>
+            <p class="small text-muted mb-2">{{ product.subtitle }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="price">{{ product.price|price }}</span>
+                {% if not product.inStock %}
+                    <span class="badge text-bg-secondary">Épuisé</span>
+                {% elseif product.stock <= 5 %}
+                    <span class="small stock-low">Plus que {{ product.stock }}</span>
+                {% endif %}
+            </div>
+        </div>
+    </a>
+</article>

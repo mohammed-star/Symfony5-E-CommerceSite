@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Paiement simulé{% endblock %}
+
+{% block body %}
+<div class="mx-auto auth-card">
+    <div class="surface p-4 p-md-5">
+        <div class="demo-hint p-3 mb-4">
+            <i class="bi bi-info-circle me-1"></i>
+            <strong>Mode démo.</strong> Stripe n'est pas configuré (<code>STRIPE_SECRET_KEY</code> vide) : ce paiement est simulé, aucune carte n'est débitée.
+        </div>
+        <h1 class="h3 mb-1">Paiement</h1>
+        <p class="text-muted">Commande {{ order.reference }}</p>
+        <p class="display-6 price my-4">{{ order.total|price }}</p>
+        <form method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('fake-pay-' ~ order.reference) }}">
+            <button type="submit" name="pay" class="btn btn-primary btn-lg w-100 mb-2"><i class="bi bi-credit-card me-2"></i>Confirmer le paiement</button>
+            <button type="submit" name="cancel" value="1" class="btn btn-link w-100 text-muted">Annuler et revenir au panier</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

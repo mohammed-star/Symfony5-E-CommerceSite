@@ -1,0 +1,90 @@
+/* La Boutique Française — thème */
+:root {
+    --lbf-ink: #1b2740;
+    --lbf-cream: #f7f3ec;
+    --lbf-paper: #fffdf9;
+    --lbf-red: #c63b3b;
+    --lbf-blue: #2c4a7c;
+    --lbf-muted: #6b6f7b;
+    --lbf-line: #e6dfd3;
+    --lbf-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --bs-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bs-body-color: var(--lbf-ink);
+    --bs-body-bg: var(--lbf-cream);
+    --bs-primary: var(--lbf-ink);
+    --bs-primary-rgb: 27, 39, 64;
+    --bs-link-color: var(--lbf-blue);
+    --bs-link-hover-color: var(--lbf-ink);
+    --bs-border-color: var(--lbf-line);
+}
+
+h1, h2, h3, .display-font { font-family: var(--lbf-serif); letter-spacing: -0.01em; }
+.text-muted { color: var(--lbf-muted) !important; }
+
+/* Bandeau tricolore discret */
+.tricolor { height: 4px; background: linear-gradient(90deg, var(--lbf-blue) 0 33.3%, #fff 33.3% 66.6%, var(--lbf-red) 66.6%); }
+
+.btn-primary { --bs-btn-bg: var(--lbf-ink); --bs-btn-border-color: var(--lbf-ink); --bs-btn-hover-bg: #0f1829; --bs-btn-hover-border-color: #0f1829; --bs-btn-active-bg: #0f1829; --bs-btn-disabled-bg: #8b93a3; --bs-btn-disabled-border-color: #8b93a3; }
+.btn-outline-primary { --bs-btn-color: var(--lbf-ink); --bs-btn-border-color: var(--lbf-ink); --bs-btn-hover-bg: var(--lbf-ink); --bs-btn-hover-border-color: var(--lbf-ink); --bs-btn-active-bg: var(--lbf-ink); }
+.btn { border-radius: 999px; padding-inline: 1.25rem; }
+.form-control, .form-select { border-radius: .6rem; background-color: var(--lbf-paper); }
+
+.navbar { background: var(--lbf-paper); border-bottom: 1px solid var(--lbf-line); }
+.navbar-brand { font-family: var(--lbf-serif); font-size: 1.35rem; color: var(--lbf-ink) !important; }
+.navbar-brand small { font-family: var(--bs-body-font-family); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lbf-red); }
+.nav-link { color: var(--lbf-ink); }
+.cart-badge { font-size: .65rem; transform: translate(-35%, -30%); }
+
+/* Héros */
+.hero { background: var(--lbf-ink); color: #fff; border-radius: 1.5rem; overflow: hidden; position: relative; }
+.hero::after { content: ""; position: absolute; inset: auto -10% -40% auto; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(198,59,59,.35), transparent 65%); }
+.hero h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+.hero .lead { color: #d5dae4; }
+
+.surface { background: var(--lbf-paper); border: 1px solid var(--lbf-line); border-radius: 1rem; }
+
+/* Cartes produit */
+.product-card { background: var(--lbf-paper); border: 1px solid var(--lbf-line); border-radius: 1rem; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; height: 100%; }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 .75rem 1.5rem rgba(27,39,64,.08); }
+.product-card .card-title { font-family: var(--lbf-serif); font-size: 1.05rem; }
+.product-card a { color: inherit; text-decoration: none; }
+
+.product-visual { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.product-visual img { width: 100%; height: 100%; object-fit: cover; }
+.product-visual .bi { font-size: 3.2rem; opacity: .85; }
+.product-visual .visual-label { position: absolute; bottom: .75rem; left: .9rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.product-visual.large .bi { font-size: 7rem; }
+.product-visual.large { border-radius: 1.25rem; }
+.visual-vetements { background: linear-gradient(135deg, #dfe7f3, #c3d2ea); color: #2c4a7c; }
+.visual-chaussures { background: linear-gradient(135deg, #efe3d6, #e0cdb7); color: #7a5631; }
+.visual-accessoires { background: linear-gradient(135deg, #f1dede, #e6c4c4); color: #9b3434; }
+.visual-maison { background: linear-gradient(135deg, #e3ede2, #c9dcc6); color: #3d6a3a; }
+.visual-epicerie-fine { background: linear-gradient(135deg, #f5ead0, #ead7a8); color: #8a6512; }
+.visual-beaute { background: linear-gradient(135deg, #ece3f1, #d9c9e5); color: #6a4782; }
+.visual-default { background: linear-gradient(135deg, #e9e6e1, #d7d2ca); color: #555; }
+
+.badge-soft { background: rgba(27,39,64,.08); color: var(--lbf-ink); font-weight: 500; }
+.stock-low { color: #b5641b; }
+.price { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.category-pill { display: flex; align-items: center; gap: .6rem; padding: .9rem 1.1rem; border-radius: 1rem; text-decoration: none; color: var(--lbf-ink); border: 1px solid var(--lbf-line); background: var(--lbf-paper); transition: background .15s; }
+.category-pill:hover { background: #fff; }
+.category-pill .bi { font-size: 1.3rem; }
+
+.list-group-item.active { background-color: var(--lbf-ink); border-color: var(--lbf-ink); }
+.pagination { --bs-pagination-color: var(--lbf-ink); --bs-pagination-active-bg: var(--lbf-ink); --bs-pagination-active-border-color: var(--lbf-ink); }
+
+.quantity-input { width: 5rem; }
+.free-shipping-bar { height: 6px; border-radius: 999px; background: var(--lbf-line); overflow: hidden; }
+.free-shipping-bar > div { height: 100%; background: var(--lbf-blue); }
+
+.reassurance .bi { font-size: 1.6rem; color: var(--lbf-red); }
+
+footer { background: var(--lbf-ink); color: #c9cfdb; }
+footer a { color: #fff; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+.auth-card { max-width: 480px; }
+.demo-hint { font-size: .85rem; background: #fff6e0; border: 1px dashed #e5c675; border-radius: .75rem; }
+.product-visual.thumb .visual-label { display: none; }
+.product-visual.thumb .bi { font-size: 1.8rem; }

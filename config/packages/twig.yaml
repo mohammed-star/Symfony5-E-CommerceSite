@@ -1,6 +1,9 @@
 twig:
-    default_path: '%kernel.project_dir%/templates'
-    form_themes: ['bootstrap_4_layout.html.twig']
+    file_name_pattern: '*.twig'
+    form_themes: ['bootstrap_5_layout.html.twig']
+    globals:
+        shop_name: 'La Boutique Française'
+
 when@test:
     twig:
         strict_variables: true

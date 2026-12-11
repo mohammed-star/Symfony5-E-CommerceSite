@@ -1,0 +1,18 @@
+{# Visuel produit : image uploadée en admin, sinon illustration selon la catégorie #}
+{% set icons = {
+    'vetements': 'bi-scissors',
+    'chaussures': 'bi-person-walking',
+    'accessoires': 'bi-handbag',
+    'maison': 'bi-house-heart',
+    'epicerie-fine': 'bi-basket2',
+    'beaute': 'bi-stars',
+} %}
+{% set slug = product.category ? product.category.slug : 'default' %}
+<div class="product-visual {{ size|default('') }} {{ product.image ? '' : 'visual-' ~ (slug in icons|keys ? slug : 'default') }}">
+    {% if product.image %}
+        <img src="{{ asset('uploads/products/' ~ product.image) }}" alt="{{ product.name }}" loading="lazy">
+    {% else %}
+        <i class="bi {{ icons[slug] ?? 'bi-bag' }}" aria-hidden="true"></i>
+        <span class="visual-label">{{ product.category ? product.category.name }}</span>
+    {% endif %}
+</div>

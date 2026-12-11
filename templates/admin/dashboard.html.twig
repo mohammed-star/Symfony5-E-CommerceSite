@@ -1,0 +1,63 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Tableau de bord{% endblock %}
+
+{% block main %}
+<div class="mb-4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
+    {% for stat in [
+        {label: 'Chiffre d\'affaires', value: revenue|price, icon: 'fa-euro-sign'},
+        {label: 'Commandes payées', value: paidOrders, icon: 'fa-receipt'},
+        {label: 'En attente de paiement', value: pendingOrders, icon: 'fa-hourglass-half'},
+        {label: 'Clients inscrits', value: customers, icon: 'fa-users'},
+    ] %}
+        <div>
+            <div class="card h-100 m-0">
+                <div class="card-body">
+                    <p class="text-muted small mb-1"><i class="fa {{ stat.icon }} me-1"></i>{{ stat.label }}</p>
+                    <p class="fs-3 fw-semibold mb-0">{{ stat.value }}</p>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="row g-3">
+    <div class="col-xl-7">
+        <div class="card h-100">
+            <div class="card-header fw-semibold">Dernières commandes</div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead><tr><th>Référence</th><th>Client</th><th>Statut</th><th class="text-end">Total</th></tr></thead>
+                    <tbody>
+                    {% for order in latestOrders %}
+                        <tr>
+                            <td><a href="{{ ea_url().setController('App\\Controller\\Admin\\OrderCrudController').setAction('detail').setEntityId(order.id) }}">{{ order.reference }}</a></td>
+                            <td>{{ order.customer.fullName }}</td>
+                            <td><span class="badge badge-{{ order.status.color }}">{{ order.status.label }}</span></td>
+                            <td class="text-end">{{ order.total|price }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="4" class="text-muted">Aucune commande.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="card h-100">
+            <div class="card-header fw-semibold">Stock faible (≤ 5)</div>
+            <ul class="list-group list-group-flush">
+                {% for product in lowStock %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <a href="{{ ea_url().setController('App\\Controller\\Admin\\ProductCrudController').setAction('edit').setEntityId(product.id) }}">{{ product.name }}</a>
+                        <span class="badge {{ product.stock == 0 ? 'badge-danger' : 'badge-warning' }}">{{ product.stock }}</span>
+                    </li>
+                {% else %}
+                    <li class="list-group-item text-muted">Tous les stocks sont bons.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

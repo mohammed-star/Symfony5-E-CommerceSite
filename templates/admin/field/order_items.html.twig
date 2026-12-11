@@ -1,0 +1,14 @@
+{# @var field \EasyCorp\Bundle\EasyAdminBundle\Dto\FieldDto #}
+<table class="table table-sm mb-0">
+    <thead><tr><th>Produit</th><th class="text-center">Qté</th><th class="text-end">Prix unitaire</th><th class="text-end">Total</th></tr></thead>
+    <tbody>
+    {% for item in field.value %}
+        <tr>
+            <td>{{ item.productName }}</td>
+            <td class="text-center">{{ item.quantity }}</td>
+            <td class="text-end">{{ item.unitPrice|price }}</td>
+            <td class="text-end">{{ item.total|price }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
